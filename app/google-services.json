@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "769100636202",
+    "project_id": "notifyapp-escom",
+    "storage_bucket": "notifyapp-escom.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:769100636202:android:5bbe2f75cf04da7828e353",
+        "android_client_info": {
+          "package_name": "com.escom.notifyapps"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCEpWLz1-MYu6-T7BGPpR8_qOxqzzQRCts"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

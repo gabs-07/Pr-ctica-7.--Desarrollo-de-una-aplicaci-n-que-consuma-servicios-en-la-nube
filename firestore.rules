@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Usuarios ──────────────────────────────────────────────────────────
+    match /users/{uid} {
+      // Cualquier usuario autenticado puede leer todos los perfiles
+      // (el administrador necesita listar usuarios)
+      allow read: if request.auth != null;
+
+      // Solo el propio usuario puede crear/editar su perfil
+      allow create: if request.auth != null && request.auth.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid;
+
+      // No se permite borrar cuentas desde el cliente
+      allow delete: if false;
+    }
+
+    // ── Notificaciones ───────────────────────────────────────────────────
+    match /notifications/{notifId} {
+      // Puede leer si es destinatario directo o si recipients contiene "all"
+      allow read: if request.auth != null &&
+        (request.auth.uid in resource.data.recipients ||
+         "all" in resource.data.recipients);
+
+      // Solo administradores pueden crear notificaciones
+      // (se verifica el role del remitente en Firestore)
+      allow create: if request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+
+      // Cualquier usuario autenticado puede marcar como leída
+      allow update: if request.auth != null &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(["isRead"]);
+
+      allow delete: if false;
+    }
+  }
+}
